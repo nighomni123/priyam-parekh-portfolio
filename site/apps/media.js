@@ -4,8 +4,18 @@ import { h, setupRoot, menubar, toolbar, msgbox, iconSVG, embedSrc, detectType, 
 
 export function resolveMedia(rawUrl, mode) {
   const url = embedSrc(rawUrl);
+  let m = url.match(/instagram\.com\/(?:[^/]+\/)?(reel|p|tv)\/([A-Za-z0-9_-]+)/i);
+  if (m) {
+    const kind = m[1].toLowerCase();
+    const id = m[2];
+    return {
+      kind: 'instagram',
+      src: `https://www.instagram.com/${kind}/${id}/embed/`,
+      external: `https://www.instagram.com/${kind}/${id}/`,
+    };
+  }
   if (mode === 'image') return { kind: 'image', src: url };
-  let m = url.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  m = url.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
   if (m) {
     const t = url.match(/[?&](?:t|start)=(\d+)/);
     return { kind: 'youtube', src: `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&modestbranding=1&playsinline=1${t ? '&start=' + t[1] : ''}` };
@@ -67,8 +77,53 @@ export default {
 
     const titleEl = h('span', { class: 'mp-np-title', text: 'Media Player' });
     const subEl = h('span', { class: 'mp-np-sub', text: '' });
-    const nowPlaying = h('div', { class: 'mp-np' }, h('span', { class: 'mp-np-ico', html: iconSVG('video', 16) }), h('div', { class: 'mp-np-text' }, titleEl, subEl));
+    const extLink = h('a', { class: 'mp-np-btn', href: '#', target: '_blank', rel: 'noopener noreferrer', hidden: true, text: 'Open on Instagram ↗' });
+    const noteToggle = h('button', { class: 'mp-np-btn mp-note-toggle', type: 'button', hidden: true, text: 'Post-it Note' });
+    const nowPlaying = h('div', { class: 'mp-np' },
+      h('span', { class: 'mp-np-ico', html: iconSVG('video', 16) }),
+      h('div', { class: 'mp-np-text' }, titleEl, subEl),
+      h('div', { class: 'mp-np-actions' }, extLink, noteToggle));
     const stage = h('div', { class: 'mp-stage', tabindex: '0', 'aria-label': 'Media' });
+
+    // Sticky Post-it note showing project role & achievements beside the video
+    let noteDismissed = false;
+    const noteEl = h('aside', { class: 'mp-note', hidden: true, 'aria-label': 'Project achievements' });
+    const stageRow = h('div', { class: 'mp-body' }, stage, noteEl);
+    noteToggle.addEventListener('click', () => {
+      noteDismissed = !noteDismissed;
+      noteEl.hidden = noteDismissed;
+      noteToggle.classList.toggle('active', !noteDismissed);
+    });
+    function renderNote(note) {
+      noteEl.textContent = '';
+      if (!note || (!note.title && !note.role && !(note.stats && note.stats.length) && !note.text)) {
+        noteEl.hidden = true;
+        noteToggle.hidden = true;
+        root.classList.remove('mp-has-note');
+        return;
+      }
+      root.classList.add('mp-has-note');
+      noteToggle.hidden = false;
+      const closeBtn = h('button', { class: 'mp-note-x', type: 'button', title: 'Hide note', 'aria-label': 'Hide note', text: '×' });
+      closeBtn.addEventListener('click', () => {
+        noteDismissed = true;
+        noteEl.hidden = true;
+        noteToggle.classList.remove('active');
+      });
+      noteEl.append(
+        h('div', { class: 'mp-note-pin', 'aria-hidden': 'true' }),
+        h('div', { class: 'mp-note-head' },
+          h('b', { class: 'mp-note-title', text: note.title || 'Project Notes' }),
+          closeBtn),
+        note.role ? h('div', { class: 'mp-note-role' }, h('span', { class: 'mp-note-k', text: 'Role: ' }), h('span', { text: note.role })) : null,
+        note.stats && note.stats.length
+          ? h('ul', { class: 'mp-note-stats' }, note.stats.map((s) => h('li', { text: s })))
+          : null,
+        note.text ? h('p', { class: 'mp-note-text', text: note.text }) : null,
+      );
+      noteEl.hidden = noteDismissed;
+      noteToggle.classList.toggle('active', !noteDismissed);
+    }
 
     // transport (video)
     const seek = h('input', { class: 'mp-seek', type: 'range', min: '0', max: '1000', value: '0', step: '1', 'aria-label': 'Seek' });
@@ -102,7 +157,7 @@ export default {
       { id: 'full', icon: 'expand', title: 'Full screen', action: () => fullscreen() },
     ], { big: false, cls: 'mp-ptools' });
 
-    root.append(menus, nowPlaying, stage, transport, ptools);
+    root.append(menus, nowPlaying, stageRow, transport, ptools);
 
     // ---------------------------------------------------------------- load
     function clearStage() {
@@ -115,10 +170,16 @@ export default {
       current = item;
       zoom = 0;
       const isPic = item.kind === 'image';
+      const isIG = item.kind === 'instagram';
       root.classList.toggle('mp-picture', isPic);
-      root.classList.toggle('mp-embed', item.kind === 'youtube' || item.kind === 'vimeo' || item.kind === 'frame');
+      root.classList.toggle('mp-instagram', isIG);
+      root.classList.toggle('mp-embed', item.kind === 'youtube' || item.kind === 'vimeo' || item.kind === 'frame' || isIG);
       titleEl.textContent = item.title || 'Untitled';
       subEl.textContent = item.sub || '';
+      extLink.hidden = !item.external;
+      if (item.external) { extLink.href = item.external; extLink.textContent = isIG ? 'Open on Instagram ↗' : 'Open link ↗'; }
+      noteDismissed = false;
+      renderNote(item.note);
       nowPlaying.querySelector('.mp-np-ico').innerHTML = iconSVG(isPic ? 'image' : 'video', 16);
       ctx.setTitle(`${item.title || 'Untitled'} - Media Player`);
       const many = list.length > 1;
@@ -287,13 +348,14 @@ export default {
     function itemFor(p, mode) {
       const t = mode || (detectType(p) === 'image' ? 'image' : undefined);
       const r = resolveMedia(p.url, t);
-      return { ...r, id: p.id, title: p.title, sub: [p.category, p.year].filter(Boolean).join(' · '), poster: r.kind === 'file' ? (p.cover || '') : '' };
+      const subParts = [p.brand || p.category, p.project && p.project !== p.title ? p.project : '', p.section || '', p.year].filter(Boolean);
+      return { ...r, id: p.id, title: p.title, sub: subParts.join(' · '), poster: r.kind === 'file' ? (p.cover || '') : '', note: p.note || null, project: p.project || '' };
     }
     function step(d) {
       if (list.length < 2 || !current) return;
       const i = list.findIndex((p) => p.id === current.id);
       const p = list[(i + d + list.length) % list.length];
-      load(itemFor(p, current.kind === 'image' ? 'image' : undefined));
+      load(itemFor(p));
     }
 
     // opened by itself at start-up: a generous window, so the video is big without hiding the desktop
@@ -313,7 +375,13 @@ export default {
       const wantImage = args.mode === 'image';
       const p = all.find((x) => x.id === args.projectId);
       const isImg = wantImage || (p && detectType(p) === 'image');
-      list = all.filter((x) => (isImg ? detectType(x) === 'image' : detectType(x) === 'video'));
+      // If the opened item belongs to a multi-item project (like Bunker Mumbai), let Prev/Next step through that project
+      if (p && p.project) {
+        const siblings = all.filter((x) => x.project === p.project && x.brand === p.brand);
+        list = siblings.length > 1 ? siblings : all.filter((x) => (isImg ? detectType(x) === 'image' : detectType(x) === 'video'));
+      } else {
+        list = all.filter((x) => (isImg ? detectType(x) === 'image' : detectType(x) === 'video'));
+      }
       if (p && !list.includes(p)) list.unshift(p);
       if (args.url) return;
       if (p) load(itemFor(p, isImg ? 'image' : undefined));

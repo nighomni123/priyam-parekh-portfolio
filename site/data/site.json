@@ -15,13 +15,280 @@
   {
    "id": "shanghai-ke-lafde",
    "title": "Shanghai Ke Lafde // VALORANT Champions 2026",
-   "category": "Video",
+   "brand": "VALORANT India & South Asia",
+   "project": "Shanghai Ke Lafde",
+   "category": "VALORANT India & South Asia",
    "year": "2026",
-   "description": "VALORANT Champions 2026 campaign film for VALORANT India & South Asia.",
+   "description": "VALORANT Champions Tour film for India & South Asia.",
    "url": "https://youtu.be/gNMDcsarPs8",
    "type": "video",
    "cover": "/data/covers/shanghai-ke-lafde.jpg",
-   "visible": true
+   "featured": true,
+   "visible": true,
+   "note": {
+    "title": "Shanghai Ke Lafde",
+    "role": "Creative Director",
+    "stats": [
+     "Champions Tour Film for India",
+     "Scripting, casting & set design",
+     "Direction + acting debut"
+    ],
+    "text": "Led the creative direction from script to screen for VALORANT India & South Asia's Champions Tour film — including my acting debut."
+   }
+  },
+  {
+   "id": "bunker-mumbai-prehype-1",
+   "title": "Prehype Reel #1",
+   "brand": "VALORANT India & South Asia",
+   "project": "Bunker Mumbai",
+   "section": "Prehype",
+   "category": "VALORANT India & South Asia",
+   "year": "2026",
+   "description": "Featured prehype reel for Bunker Mumbai.",
+   "url": "https://www.instagram.com/reel/DfUeAyjOQxE/",
+   "type": "video",
+   "featured": true,
+   "visible": true,
+   "note": {
+    "title": "Bunker Mumbai",
+    "role": "Content Team Lead",
+    "stats": [
+     "11+ main-page content pieces",
+     "60+ Instagram stories",
+     "7-person on-ground crew (4 videographers, 2 editors, 1 designer)"
+    ],
+    "text": "Led the entire on-ground content lifecycle across prehype, live event coverage, and the aftermovie."
+   }
+  },
+  {
+   "id": "bunker-mumbai-prehype-2",
+   "title": "Prehype Reel #2",
+   "brand": "VALORANT India & South Asia",
+   "project": "Bunker Mumbai",
+   "section": "Prehype",
+   "category": "VALORANT India & South Asia",
+   "year": "2026",
+   "description": "Prehype reel building anticipation for Bunker Mumbai.",
+   "url": "https://www.instagram.com/reel/Dfhij1vsjmb/",
+   "type": "video",
+   "visible": true,
+   "note": {
+    "title": "Bunker Mumbai",
+    "role": "Content Team Lead",
+    "stats": [
+     "11+ main-page content pieces",
+     "60+ Instagram stories",
+     "7-person on-ground crew (4 videographers, 2 editors, 1 designer)"
+    ],
+    "text": "Led the entire on-ground content lifecycle across prehype, live event coverage, and the aftermovie."
+   }
+  },
+  {
+   "id": "bunker-mumbai-prehype-3",
+   "title": "Prehype Reel #3",
+   "brand": "VALORANT India & South Asia",
+   "project": "Bunker Mumbai",
+   "section": "Prehype",
+   "category": "VALORANT India & South Asia",
+   "year": "2026",
+   "description": "Prehype reel for Bunker Mumbai.",
+   "url": "https://www.instagram.com/reel/DfpJMpvuny5/",
+   "type": "video",
+   "visible": true,
+   "note": {
+    "title": "Bunker Mumbai",
+    "role": "Content Team Lead",
+    "stats": [
+     "11+ main-page content pieces",
+     "60+ Instagram stories",
+     "7-person on-ground crew (4 videographers, 2 editors, 1 designer)"
+    ],
+    "text": "Led the entire on-ground content lifecycle across prehype, live event coverage, and the aftermovie."
+   }
+  },
+  {
+   "id": "bunker-mumbai-prehype-4",
+   "title": "Prehype Post #4",
+   "brand": "VALORANT India & South Asia",
+   "project": "Bunker Mumbai",
+   "section": "Prehype",
+   "category": "VALORANT India & South Asia",
+   "year": "2026",
+   "description": "Prehype post for Bunker Mumbai.",
+   "url": "https://www.instagram.com/p/Dfrv5x5DGWS/",
+   "type": "image",
+   "visible": true,
+   "note": {
+    "title": "Bunker Mumbai",
+    "role": "Content Team Lead",
+    "stats": [
+     "11+ main-page content pieces",
+     "60+ Instagram stories",
+     "7-person on-ground crew (4 videographers, 2 editors, 1 designer)"
+    ],
+    "text": "Led the entire on-ground content lifecycle across prehype, live event coverage, and the aftermovie."
+   }
+  },
+  {
+   "id": "bunker-mumbai-prehype-5",
+   "title": "Prehype Post #5",
+   "brand": "VALORANT India & South Asia",
+   "project": "Bunker Mumbai",
+   "section": "Prehype",
+   "category": "VALORANT India & South Asia",
+   "year": "2026",
+   "description": "Prehype post for Bunker Mumbai.",
+   "url": "https://www.instagram.com/p/DfuUceGjAx7/",
+   "type": "image",
+   "visible": true,
+   "note": {
+    "title": "Bunker Mumbai",
+    "role": "Content Team Lead",
+    "stats": [
+     "11+ main-page content pieces",
+     "60+ Instagram stories",
+     "7-person on-ground crew (4 videographers, 2 editors, 1 designer)"
+    ],
+    "text": "Led the entire on-ground content lifecycle across prehype, live event coverage, and the aftermovie."
+   }
+  },
+  {
+   "id": "bunker-mumbai-coverage-1",
+   "title": "Coverage Reel #1",
+   "brand": "VALORANT India & South Asia",
+   "project": "Bunker Mumbai",
+   "section": "Coverage",
+   "category": "VALORANT India & South Asia",
+   "year": "2026",
+   "description": "On-ground event coverage reel from Bunker Mumbai.",
+   "url": "https://www.instagram.com/reel/DgCgJ1rIl6e/",
+   "type": "video",
+   "visible": true,
+   "note": {
+    "title": "Bunker Mumbai",
+    "role": "Content Team Lead",
+    "stats": [
+     "11+ main-page content pieces",
+     "60+ Instagram stories",
+     "7-person on-ground crew (4 videographers, 2 editors, 1 designer)"
+    ],
+    "text": "Led the entire on-ground content lifecycle across prehype, live event coverage, and the aftermovie."
+   }
+  },
+  {
+   "id": "bunker-mumbai-coverage-2",
+   "title": "Coverage Post #2",
+   "brand": "VALORANT India & South Asia",
+   "project": "Bunker Mumbai",
+   "section": "Coverage",
+   "category": "VALORANT India & South Asia",
+   "year": "2026",
+   "description": "On-ground event coverage post from Bunker Mumbai.",
+   "url": "https://www.instagram.com/p/DgC2ZQUCIYV/",
+   "type": "image",
+   "visible": true,
+   "note": {
+    "title": "Bunker Mumbai",
+    "role": "Content Team Lead",
+    "stats": [
+     "11+ main-page content pieces",
+     "60+ Instagram stories",
+     "7-person on-ground crew (4 videographers, 2 editors, 1 designer)"
+    ],
+    "text": "Led the entire on-ground content lifecycle across prehype, live event coverage, and the aftermovie."
+   }
+  },
+  {
+   "id": "bunker-mumbai-coverage-3",
+   "title": "Coverage Post #3",
+   "brand": "VALORANT India & South Asia",
+   "project": "Bunker Mumbai",
+   "section": "Coverage",
+   "category": "VALORANT India & South Asia",
+   "year": "2026",
+   "description": "On-ground event coverage post from Bunker Mumbai.",
+   "url": "https://www.instagram.com/p/DgDWeKFEenC/",
+   "type": "image",
+   "visible": true,
+   "note": {
+    "title": "Bunker Mumbai",
+    "role": "Content Team Lead",
+    "stats": [
+     "11+ main-page content pieces",
+     "60+ Instagram stories",
+     "7-person on-ground crew (4 videographers, 2 editors, 1 designer)"
+    ],
+    "text": "Led the entire on-ground content lifecycle across prehype, live event coverage, and the aftermovie."
+   }
+  },
+  {
+   "id": "bunker-mumbai-coverage-4",
+   "title": "Coverage Reel #4",
+   "brand": "VALORANT India & South Asia",
+   "project": "Bunker Mumbai",
+   "section": "Coverage",
+   "category": "VALORANT India & South Asia",
+   "year": "2026",
+   "description": "On-ground event coverage reel from Bunker Mumbai.",
+   "url": "https://www.instagram.com/reel/DgNTBvARBYy/",
+   "type": "video",
+   "visible": true,
+   "note": {
+    "title": "Bunker Mumbai",
+    "role": "Content Team Lead",
+    "stats": [
+     "11+ main-page content pieces",
+     "60+ Instagram stories",
+     "7-person on-ground crew (4 videographers, 2 editors, 1 designer)"
+    ],
+    "text": "Led the entire on-ground content lifecycle across prehype, live event coverage, and the aftermovie."
+   }
+  },
+  {
+   "id": "bunker-mumbai-coverage-5",
+   "title": "Coverage Post #5",
+   "brand": "VALORANT India & South Asia",
+   "project": "Bunker Mumbai",
+   "section": "Coverage",
+   "category": "VALORANT India & South Asia",
+   "year": "2026",
+   "description": "On-ground event coverage post from Bunker Mumbai.",
+   "url": "https://www.instagram.com/p/DgaJ0SSCKYN/",
+   "type": "image",
+   "visible": true,
+   "note": {
+    "title": "Bunker Mumbai",
+    "role": "Content Team Lead",
+    "stats": [
+     "11+ main-page content pieces",
+     "60+ Instagram stories",
+     "7-person on-ground crew (4 videographers, 2 editors, 1 designer)"
+    ],
+    "text": "Led the entire on-ground content lifecycle across prehype, live event coverage, and the aftermovie."
+   }
+  },
+  {
+   "id": "bunker-mumbai-aftermovie-1",
+   "title": "Bunker Mumbai Aftermovie",
+   "brand": "VALORANT India & South Asia",
+   "project": "Bunker Mumbai",
+   "section": "Aftermovie",
+   "category": "VALORANT India & South Asia",
+   "year": "2026",
+   "description": "Official Bunker Mumbai aftermovie reel.",
+   "url": "https://www.instagram.com/reel/Dgpjw4tIDmG/",
+   "type": "video",
+   "visible": true,
+   "note": {
+    "title": "Bunker Mumbai",
+    "role": "Content Team Lead",
+    "stats": [
+     "11+ main-page content pieces",
+     "60+ Instagram stories",
+     "7-person on-ground crew (4 videographers, 2 editors, 1 designer)"
+    ],
+    "text": "Led the entire on-ground content lifecycle across prehype, live event coverage, and the aftermovie."
+   }
   }
  ]
 }

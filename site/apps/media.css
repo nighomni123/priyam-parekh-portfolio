@@ -8,12 +8,56 @@
   border-bottom: 1px solid #0f1d3d; box-shadow: inset 0 1px 0 rgba(255,255,255,.22); color: #fff; min-width: 0;
 }
 .app-media .mp-np-ico { flex: none; filter: drop-shadow(0 1px 0 rgba(0,0,0,.4)); }
-.app-media .mp-np-text { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.app-media .mp-np-text { display: flex; align-items: baseline; gap: 10px; min-width: 0; flex: 1; }
 .app-media .mp-np-title { font: bold 12px "Trebuchet MS", Tahoma, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 0 #0b1530; }
-.app-media .mp-np-sub { font: 11px Tahoma, Verdana, sans-serif; color: #a9c2ee; white-space: nowrap; }
+.app-media .mp-np-sub { font: 11px Tahoma, Verdana, sans-serif; color: #a9c2ee; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-media .mp-np-actions { flex: none; display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.app-media .mp-np-btn {
+  display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 3px;
+  border: 1px solid rgba(169,194,238,.45); background: rgba(16,32,68,.55); color: #e8f1ff;
+  font: 11px Tahoma, Verdana, sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+.app-media .mp-np-btn:hover { background: rgba(45,86,168,.85); border-color: #fff; }
+.app-media .mp-np-btn.active { background: #fff3a3; color: #2b2300; border-color: #d6b63b; font-weight: bold; }
+
+/* body row: stage + optional sticky Post-it note */
+.app-media .mp-body { position: relative; flex: 1; min-height: 0; display: flex; background: #000; }
 
 /* stage */
-.app-media .mp-stage { position: relative; flex: 1; min-height: 0; background: #000; overflow: hidden; outline: none; display: grid; place-items: center; }
+.app-media .mp-stage { position: relative; flex: 1; min-width: 0; min-height: 0; background: #000; overflow: hidden; outline: none; display: grid; place-items: center; }
+.app-media.mp-instagram .mp-stage { background: #111622; }
+.app-media.mp-instagram .mp-frame { background: #fff; max-width: 540px; margin: 0 auto; left: 50%; transform: translateX(-50%); }
+
+/* yellow Post-it note beside the video */
+.app-media .mp-note {
+  flex: none; width: 256px; margin: 14px 14px 14px 0; padding: 14px 14px 16px;
+  align-self: flex-start; max-height: calc(100% - 28px); overflow: auto; position: relative;
+  background: linear-gradient(165deg, #fff9b8 0%, #fff18a 70%, #f6e065 100%);
+  border: 1px solid #d9be48; border-radius: 2px 2px 14px 2px;
+  box-shadow: 2px 6px 14px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.75);
+  color: #2b2300; font: 12px/1.45 "Trebuchet MS", Tahoma, sans-serif;
+  transform: rotate(0.8deg);
+  animation: mpNotePop .22s ease-out;
+}
+.app-media .mp-note[hidden] { display: none; }
+.app-media .mp-note-pin {
+  position: absolute; top: 6px; left: 50%; width: 10px; height: 10px; margin-left: -5px;
+  border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9d8e 0%, #d93829 65%, #7f140d 100%);
+  box-shadow: 0 2px 3px rgba(0,0,0,.35);
+}
+.app-media .mp-note-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin: 8px 0 8px; padding-bottom: 6px; border-bottom: 1px dashed rgba(120,92,0,.35); }
+.app-media .mp-note-title { font: bold 14px/1.2 "Trebuchet MS", Tahoma, sans-serif; color: #1f1700; }
+.app-media .mp-note-x {
+  flex: none; width: 20px; height: 20px; padding: 0; line-height: 18px; text-align: center;
+  border: 1px solid rgba(120,92,0,.3); border-radius: 3px; background: rgba(255,255,255,.45);
+  color: #4a3a00; font: bold 14px/1 Tahoma, sans-serif; cursor: pointer;
+}
+.app-media .mp-note-x:hover { background: rgba(255,255,255,.9); color: #000; }
+.app-media .mp-note-role { margin: 0 0 8px; padding: 4px 7px; border-radius: 3px; background: rgba(186,142,0,.15); font-size: 11px; }
+.app-media .mp-note-k { font-weight: bold; color: #5c4300; }
+.app-media .mp-note-stats { margin: 0 0 10px; padding: 0 0 0 16px; display: flex; flex-direction: column; gap: 4px; font-weight: bold; font-size: 11.5px; color: #2b2200; }
+.app-media .mp-note-text { margin: 0; font-size: 11.5px; color: #4a3b00; }
+@keyframes mpNotePop { from { opacity: 0; transform: translateY(-6px) rotate(1.6deg) scale(.97); } to { opacity: 1; transform: rotate(0.8deg) scale(1); } }
 .app-media .mp-video, .app-media .mp-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; display: block; }
 .app-media .mp-video { object-fit: contain; }
 /* shown when the browser only allowed the video to start muted */
@@ -87,6 +131,11 @@
 .app-media.mp-embed .mp-seekrow { display: none; }
 .app-media.mp-embed .mp-play, .app-media.mp-embed .mp-left > .mp-b:nth-child(2), .app-media.mp-embed .mp-right > .mp-b:first-child, .app-media.mp-embed .mp-vol { display: none; }
 
+@container kxmedia (max-width: 680px) {
+  .app-media .mp-body { flex-direction: column; }
+  .app-media .mp-note { width: auto; margin: 0; border-radius: 0; transform: none; max-height: 185px; border-left: 0; border-right: 0; border-bottom: 0; }
+  .app-media .mp-note-pin { display: none; }
+}
 @container kxmedia (max-width: 460px) {
   .app-media .mp-vol, .app-media .mp-np-sub { display: none; }
   .app-media .mp-controls { gap: 6px; }

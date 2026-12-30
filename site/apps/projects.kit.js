@@ -379,8 +379,8 @@ export function embedSrc(raw) {
 export function detectType(p) {
   if (p.type === 'page' || p.type === 'video' || p.type === 'image') return p.type;
   const u = embedSrc(p.url).toLowerCase();
-  if (/youtube\.com|youtu\.be|vimeo\.com|\.(mp4|webm|mov|m4v)(\?|#|$)/.test(u)) return 'video';
-  if (/\.(png|jpe?g|gif|webp|avif|svg)(\?|#|$)/.test(u)) return 'image';
+  if (/youtube\.com|youtu\.be|vimeo\.com|instagram\.com\/reel\/|\.(mp4|webm|mov|m4v)(\?|#|$)/.test(u)) return 'video';
+  if (/instagram\.com\/p\/|\.(png|jpe?g|gif|webp|avif|svg)(\?|#|$)/.test(u)) return 'image';
   return 'page';
 }
 
