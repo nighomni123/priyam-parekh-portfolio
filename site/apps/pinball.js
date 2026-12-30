@@ -953,7 +953,7 @@ export default {
         <tr><td>Right flipper</td><td><kbd>/</kbd> <kbd>Right Shift</kbd> <kbd>→</kbd></td></tr><tr><td>Plunger</td><td>hold <kbd>Space</kbd> or <kbd>↓</kbd>, release</td></tr>
         <tr><td>Pause</td><td><kbd>P</kbd></td></tr><tr><td>New game</td><td><kbd>F2</kbd></td></tr><tr><td>Touch</td><td>tap left / right half; swipe down to plunge</td></tr></table>
         <p>Drop all five <b>P-R-E-S-S</b> targets to raise the multiplier. Loop the left orbit for coverage; light it from an inlane for a super orbit.</p>`);
-      else if (a === 'about') dialog('About Pinball', `<p><b>Pinball: Press Run</b>, a PR-campaign table for Kayzee XP.</p><p>Original table, art and physics. A fan homage to classic desktop pinball; not affiliated with any operating-system vendor.</p>`);
+      else if (a === 'about') dialog('About Pinball', `<p><b>Pinball: Press Run</b>, a PR-campaign table for Priyam XP.</p><p>Original table, art and physics. A fan homage to classic desktop pinball; not affiliated with any operating-system vendor.</p>`);
     }
     function dialog(title, html) {
       setPaused(true);

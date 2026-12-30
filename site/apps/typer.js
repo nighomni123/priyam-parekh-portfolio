@@ -704,7 +704,7 @@ export default {
           <li><b>60-second sprint</b> (Game menu): file as many slips as you can in a minute, then get your words per minute and accuracy.</li>
           <li><b>Esc</b> pauses when no slip is locked, <b>F2</b> starts a new edition.${mobile ? ' On a phone, tap the wire to bring the keyboard back.' : ''}</li>
         </ul>`);
-      else if (a === 'about') info('About Headline Rush', `<p><b>Headline Rush</b> for Kayzee XP.</p><p>A newsroom typing game. The art, the word list and the code are all original.</p>`);
+      else if (a === 'about') info('About Headline Rush', `<p><b>Headline Rush</b> for Priyam XP.</p><p>A newsroom typing game. The art, the word list and the code are all original.</p>`);
     }
 
     // ---------------------------------------------------------------- menus

@@ -745,7 +745,7 @@ export default {
           c.className = 'ib-capico'; el.replaceWith(c);
         });
       } else if (a === 'about') {
-        dialog('About Inbox Zero', `<p><b>Inbox Zero</b> for Kayzee XP.</p><p>Original art and code. ${LEVELS.length} levels of unread mail.</p><p>Best score: <b>${Math.max(best, score)}</b></p>`);
+        dialog('About Inbox Zero', `<p><b>Inbox Zero</b> for Priyam XP.</p><p>Original art and code. ${LEVELS.length} levels of unread mail.</p><p>Best score: <b>${Math.max(best, score)}</b></p>`);
       }
     }
     function dialog(title, html) {

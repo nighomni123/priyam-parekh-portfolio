@@ -1,4 +1,4 @@
-// About Me: who Kshitiz is, at a glance, for recruiters.
+// About Me: who Priyam is, at a glance, for recruiters.
 import { h, setupRoot, iconSVG } from './projects.kit.js';
 import resume from '../lib/resume-data.js';
 
@@ -37,7 +37,7 @@ export function drawPortrait(px = 96) {
   c.width = px * dpr; c.height = px * dpr;
   c.style.width = px + 'px'; c.style.height = px + 'px';
   c.setAttribute('role', 'img');
-  c.setAttribute('aria-label', 'Voxel portrait of Kshitiz holding a camera');
+  c.setAttribute('aria-label', 'Voxel portrait of Priyam holding a camera');
   const g = c.getContext('2d');
   g.scale(dpr, dpr);
   // sky + hill backdrop
