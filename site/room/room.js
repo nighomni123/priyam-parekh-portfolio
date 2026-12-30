@@ -588,10 +588,12 @@ async function openLane() {
   if (st.linkedin) { const l = el('a', 'go', 'LinkedIn'); l.href = st.linkedin; l.target = '_blank'; l.rel = 'noopener'; row.append(l); }
   body.append(row, el('h2', null, 'Top work'));
   const list = el('div', 'cards');
-  for (const p of (site.projects || []).filter((p) => p.visible !== false).slice(0, 3)) {
+  const visible = (site.projects || []).filter((p) => p.visible !== false);
+  const topWork = [...visible.filter((p) => p.featured), ...visible.filter((p) => !p.featured)].slice(0, 3);
+  for (const p of topWork) {
     const c = el('button', 'card'); c.type = 'button';
     if (p.cover) { const im = el('img', 'pic'); im.src = p.cover; im.alt = ''; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; im.addEventListener('error', () => im.remove(), { once: true }); c.append(im); }
-    c.append(el('span', 'cat', [p.category, p.year].filter(Boolean).join(' · ')), el('strong', null, p.title), el('span', 'desc', p.description || ''), el('span', 'open', 'Open on the computer ›'));
+    c.append(el('span', 'cat', [p.brand || p.category, p.project && p.project !== p.title ? p.project : '', p.year].filter(Boolean).join(' · ')), el('strong', null, p.title), el('span', 'desc', p.description || ''), el('span', 'open', 'Open on the computer ›'));
     c.addEventListener('click', (e) => { e.stopPropagation(); closeLane(); enter(true, { id: 'project:' + p.id }); });
     list.append(c);
   }

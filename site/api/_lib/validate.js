@@ -4,12 +4,14 @@ import { normalizeUrl, toEmbedUrl, detectType, slugify, spotifyPlaylistId } from
 export const LIMITS = {
   displayName: 80, nickname: 40, role: 200, location: 120, about: 4000,
   contactEmail: 254, url: 2048,
-  title: 140, category: 60, year: 12, description: 1200, id: 60,
+  title: 140, category: 60, brand: 80, project: 120, section: 60, year: 12, description: 1200, id: 60,
+  noteTitle: 120, noteRole: 120, noteStat: 200, noteStats: 10, noteText: 1200,
   projects: 200,
 };
 export const TYPES = ['page', 'video', 'image'];
 const SETTINGS_TEXT = ['displayName', 'nickname', 'role', 'location', 'about'];
 const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]+$/;
+const REL_PATH_RE = /^\/(?!\/)[^\s<>"']+$/;
 
 // Strip control characters (keep \n and \t in long text).
 const clean = (v, multiline = false) => String(v ?? '')
@@ -92,9 +94,37 @@ export function validateSite(input) {
     if (!TYPES.includes(type)) errors.push(`${label}.type must be one of ${TYPES.join(', ')}`);
 
     const coverRaw = clean(p.cover);
-    const cover = coverRaw ? normalizeUrl(coverRaw) : '';
-    if (coverRaw && !cover) errors.push(`${label}.cover must be an http(s) image URL`);
+    const cover = !coverRaw ? '' : (REL_PATH_RE.test(coverRaw) ? coverRaw : normalizeUrl(coverRaw));
+    if (coverRaw && !cover) errors.push(`${label}.cover must be an http(s) or relative /path image URL`);
     else if (cover.length > LIMITS.url) errors.push(`${label}.cover is too long`);
+
+    const brand = clean(p.brand);
+    if (brand.length > LIMITS.brand) errors.push(`${label}.brand is too long (max ${LIMITS.brand})`);
+    const project = clean(p.project);
+    if (project.length > LIMITS.project) errors.push(`${label}.project is too long (max ${LIMITS.project})`);
+    const section = clean(p.section);
+    if (section.length > LIMITS.section) errors.push(`${label}.section is too long (max ${LIMITS.section})`);
+
+    let note = null;
+    if (p.note && typeof p.note === 'object' && !Array.isArray(p.note)) {
+      const nt = clean(p.note.title);
+      const nr = clean(p.note.role);
+      const nx = clean(p.note.text, true);
+      const ns = Array.isArray(p.note.stats)
+        ? p.note.stats.slice(0, LIMITS.noteStats).map((s) => clean(s)).filter(Boolean)
+        : [];
+      if (nt.length > LIMITS.noteTitle) errors.push(`${label}.note.title is too long`);
+      if (nr.length > LIMITS.noteRole) errors.push(`${label}.note.role is too long`);
+      if (nx.length > LIMITS.noteText) errors.push(`${label}.note.text is too long`);
+      if (ns.some((s) => s.length > LIMITS.noteStat)) errors.push(`${label}.note.stats item is too long`);
+      if (nt || nr || ns.length || nx) {
+        note = {};
+        if (nt) note.title = nt;
+        if (nr) note.role = nr;
+        if (ns.length) note.stats = ns;
+        if (nx) note.text = nx;
+      }
+    }
 
     // Slug: from given id, else from title. Unique: append -2, -3 ...
     let base = slugify(p.id) || slugify(title) || 'project';
@@ -103,10 +133,16 @@ export function validateSite(input) {
     for (let n = 2; seen.has(id); n++) id = `${base}-${n}`;
     seen.add(id);
 
-    projects.push({
+    const out = {
       id, title, category, year, description, url, type,
       cover, visible: p.visible === undefined ? true : p.visible === true,
-    });
+    };
+    if (brand) out.brand = brand;
+    if (project) out.project = project;
+    if (section) out.section = section;
+    if (p.featured === true) out.featured = true;
+    if (note) out.note = note;
+    projects.push(out);
   });
 
   // The project that opens by itself when the desktop starts ('' = none: the Welcome window shows instead).

@@ -73,7 +73,7 @@ export default {
         { label: '&Folder Options...', action: () => msgbox(root, { title: 'Folder Options', icon: 'info32', text: 'Featured highlights sit right at the top. Brands and multi-part campaigns open as folders so nothing gets buried.' }) },
       ] },
       { label: '&Help', items: [
-        { label: '&About My Projects', action: () => msgbox(root, { title: 'About My Projects', icon: 'info32', text: 'Click a Featured highlight to watch immediately, or open a Brand folder to explore full campaigns.\n\nVideos and Instagram posts open in Media Player with an achievements Post-it note beside them.' }) },
+        { label: '&About My Projects', action: () => msgbox(root, { title: 'About My Projects', icon: 'info32', text: 'Double-click a Featured highlight to watch immediately, or open a Brand folder to explore full campaigns.\n\nVideos and Instagram posts open in Media Player with an achievements Post-it note beside them.' }) },
       ] },
     ]);
     const tools = toolbar([
@@ -409,7 +409,7 @@ export default {
           h('span', { class: 'pj-d-line', text: loaded ? `${n} ${plural(n, 'item', 'items')}` : 'Loading...' }),
           h('p', { class: 'pj-d-desc', text: loc.project
             ? 'Double-click any clip or post to open it with the achievements Post-it note.'
-            : 'Click a Featured highlight to jump straight in, or double-click a folder to explore.' }));
+            : 'Double-click a Featured highlight to jump straight in, or double-click a folder to explore.' }));
       }
       boxDetails.setBody(body);
     }

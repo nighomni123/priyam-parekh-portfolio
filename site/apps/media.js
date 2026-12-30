@@ -166,6 +166,7 @@ export default {
       stage.textContent = '';
     }
     function load(item) {
+      const prevProject = current && current.project;
       clearStage();
       current = item;
       zoom = 0;
@@ -178,7 +179,7 @@ export default {
       subEl.textContent = item.sub || '';
       extLink.hidden = !item.external;
       if (item.external) { extLink.href = item.external; extLink.textContent = isIG ? 'Open on Instagram ↗' : 'Open link ↗'; }
-      noteDismissed = false;
+      if (!prevProject || prevProject !== item.project) noteDismissed = false;
       renderNote(item.note);
       nowPlaying.querySelector('.mp-np-ico').innerHTML = iconSVG(isPic ? 'image' : 'video', 16);
       ctx.setTitle(`${item.title || 'Untitled'} - Media Player`);
